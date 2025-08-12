@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema IA de Comunicación</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'system-ui', 'sans-serif']
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'slide-up': 'slideUp 0.3s ease-out'
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="h-full bg-slate-50 font-inter">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <i class="fas fa-graduation-cap text-2xl text-blue-600 mr-3"></i>
+                    <h1 class="text-xl font-bold text-slate-900">Sistema IA de Comunicación</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span class="text-sm text-slate-600">Powered by Gemini AI</span>
+                    <div class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Welcome Section -->
+        <div class="mb-12 text-center">
+            <h2 class="text-3xl font-bold text-slate-900 mb-4">Herramientas de Inteligencia Artificial</h2>
+            <p class="text-lg text-slate-600 max-w-3xl mx-auto">Mejora tus habilidades de comunicación con nuestras herramientas impulsadas por IA. Genera contenido, evalúa respuestas y recibe retroalimentación personalizada.</p>
+        </div>
+
+        <!-- @COMPONENT: FeatureCards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+            <!-- Quiz Generator Card -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 hover:shadow-md transition-shadow cursor-pointer" onclick="showQuizModal()">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="bg-blue-100 rounded-lg p-3">
+                        <i class="fas fa-question-circle text-2xl text-blue-600"></i>
+                    </div>
+                    <i class="fas fa-arrow-right text-slate-400"></i>
+                </div>
+                <h3 class="text-xl font-semibold text-slate-900 mb-2">Generador de Quiz</h3>
+                <p class="text-slate-600 mb-4">Crea cuestionarios personalizados con diferentes tipos de preguntas y evalúa respuestas automáticamente.</p>
+                <div class="flex items-center text-sm text-slate-500">
+                    <i class="fas fa-clock mr-2"></i>
+                    <span>1-20 preguntas</span>
+                </div>
+            </div>
+
+            <!-- Summary Generator Card -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 hover:shadow-md transition-shadow cursor-pointer" onclick="showSummaryModal()">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="bg-emerald-100 rounded-lg p-3">
+                        <i class="fas fa-file-alt text-2xl text-emerald-600"></i>
+                    </div>
+                    <i class="fas fa-arrow-right text-slate-400"></i>
+                </div>
+                <h3 class="text-xl font-semibold text-slate-900 mb-2">Generador de Resúmenes</h3>
+                <p class="text-slate-600 mb-4">Crea resúmenes efectivos de textos largos con opciones de exportación en PDF y Word.</p>
+                <div class="flex items-center text-sm text-slate-500">
+                    <i class="fas fa-download mr-2"></i>
+                    <span>Exportable PDF/Word</span>
+                </div>
+            </div>
+
+            <!-- Report Generator Card -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 hover:shadow-md transition-shadow cursor-pointer" onclick="showReportModal()">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="bg-purple-100 rounded-lg p-3">
+                        <i class="fas fa-chart-line text-2xl text-purple-600"></i>
+                    </div>
+                    <i class="fas fa-arrow-right text-slate-400"></i>
+                </div>
+                <h3 class="text-xl font-semibold text-slate-900 mb-2">Generador de Informes</h3>
+                <p class="text-slate-600 mb-4">Genera informes detallados y personalizados con análisis profesional y exportación.</p>
+                <div class="flex items-center text-sm text-slate-500">
+                    <i class="fas fa-file-export mr-2"></i>
+                    <span>Informes profesionales</span>
+                </div>
+            </div>
+
+            <!-- Feedback System Card -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 hover:shadow-md transition-shadow cursor-pointer" onclick="showFeedbackModal()">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="bg-amber-100 rounded-lg p-3">
+                        <i class="fas fa-comments text-2xl text-amber-600"></i>
+                    </div>
+                    <i class="fas fa-arrow-right text-slate-400"></i>
+                </div>
+                <h3 class="text-xl font-semibold text-slate-900 mb-2">Sistema de Retroalimentación</h3>
+                <p class="text-slate-600 mb-4">Recibe comentarios constructivos y evaluaciones detalladas de tus respuestas.</p>
+                <div class="flex items-center text-sm text-slate-500">
+                    <i class="fas fa-star mr-2"></i>
+                    <span>Comentarios inmediatos</span>
+                </div>
+            </div>
+
+            <!-- Recommendations Card -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 hover:shadow-md transition-shadow cursor-pointer" onclick="showRecommendationsModal()">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="bg-rose-100 rounded-lg p-3">
+                        <i class="fas fa-lightbulb text-2xl text-rose-600"></i>
+                    </div>
+                    <i class="fas fa-arrow-right text-slate-400"></i>
+                </div>
+                <h3 class="text-xl font-semibold text-slate-900 mb-2">Recomendaciones</h3>
+                <p class="text-slate-600 mb-4">Obtén recursos personalizados según tu nivel y dificultades específicas.</p>
+                <div class="flex items-center text-sm text-slate-500">
+                    <i class="fas fa-user-check mr-2"></i>
+                    <span>Personalizado</span>
+                </div>
+            </div>
+
+            <!-- Quiz Evaluation Card -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 hover:shadow-md transition-shadow cursor-pointer" onclick="showQuizEvaluationModal()">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="bg-indigo-100 rounded-lg p-3">
+                        <i class="fas fa-clipboard-check text-2xl text-indigo-600"></i>
+                    </div>
+                    <i class="fas fa-arrow-right text-slate-400"></i>
+                </div>
+                <h3 class="text-xl font-semibold text-slate-900 mb-2">Evaluación de Quiz</h3>
+                <p class="text-slate-600 mb-4">Completa cuestionarios y recibe evaluaciones automáticas con puntajes detallados.</p>
+                <div class="flex items-center text-sm text-slate-500">
+                    <i class="fas fa-percentage mr-2"></i>
+                    <span>Puntaje automático</span>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: FeatureCards -->
+    </main>
+
+    <!-- Modal Overlay -->
+    <div id="modalOverlay" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4">
+        <!-- Quiz Generation Modal -->
+        <div id="quizModal" class="bg-white rounded-2xl shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto hidden">
+            <div class="p-6 border-b border-slate-200">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-xl font-semibold text-slate-900">Generador de Quiz</h3>
+                    <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="p-6">
+                <form id="quizForm" class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-2">Tema del Quiz</label>
+                        <input type="text" id="quizTopic" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors" placeholder="Ej: Comprensión lectora, gramática, redacción...">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-2">Cantidad de Preguntas</label>
+                        <div class="flex items-center space-x-4">
+                            <input type="range" id="questionCount" min="1" max="20" value="5" class="flex-1 h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer">
+                            <span id="questionCountDisplay" class="text-lg font-semibold text-blue-600 min-w-[3rem]">5</span>
+                        </div>
+                        <div class="flex justify-between text-xs text-slate-500 mt-1">
+                            <span>1</span>
+                            <span>20</span>
+                        </div>
+                    </div>
+                    <div class="flex space-x-3">
+                        <button type="button" onclick="generateQuiz()" class="flex-1 bg-blue-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                            <i class="fas fa-magic mr-2"></i>Generar Quiz
+                        </button>
+                        <button type="button" onclick="closeModal()" class="px-6 py-3 border border-slate-300 text-slate-700 rounded-lg font-medium hover:bg-slate-50 transition-colors">
+                            Cancelar
+                        </button>
+                    </div>
+                </form>
+                <!-- Quiz Results -->
+                <div id="quizResults" class="hidden mt-6 p-4 bg-slate-50 rounded-lg">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="font-semibold text-slate-900">Quiz Generado</h4>
+                        <button onclick="exportQuiz()" class="text-blue-600 hover:text-blue-800 text-sm font-medium">
+                            <i class="fas fa-download mr-1"></i>Exportar
+                        </button>
+                    </div>
+                    <div id="quizContent" class="text-slate-700"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Summary Generation Modal -->
+        <div id="summaryModal" class="bg-white rounded-2xl shadow-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto hidden">
+            <div class="p-6 border-b border-slate-200">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-xl font-semibold text-slate-900">Generador de Resúmenes</h3>
+                    <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="p-6">
+                <form id="summaryForm" class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-2">Texto para Resumir</label>
+                        <textarea id="summaryText" rows="8" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-colors resize-none" placeholder="Pega aquí el texto que deseas resumir..."></textarea>
+                        <div class="flex justify-between items-center mt-2">
+                            <span class="text-xs text-slate-500">Mínimo 100 caracteres</span>
+                            <span id="charCount" class="text-xs text-slate-500">0 caracteres</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-2">Tipo de Resumen</label>
+                        <select id="summaryType" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none">
+                            <option value="ejecutivo">Resumen Ejecutivo</option>
+                            <option value="academico">Resumen Académico</option>
+                            <option value="puntos-clave">Puntos Clave</option>
+                            <option value="detallado">Resumen Detallado</option>
+                        </select>
+                    </div>
+                    <div class="flex space-x-3">
+                        <button type="button" onclick="generateSummary()" class="flex-1 bg-emerald-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-emerald-700 transition-colors">
+                            <i class="fas fa-file-alt mr-2"></i>Generar Resumen
+                        </button>
+                        <button type="button" onclick="closeModal()" class="px-6 py-3 border border-slate-300 text-slate-700 rounded-lg font-medium hover:bg-slate-50 transition-colors">
+                            Cancelar
+                        </button>
+                    </div>
+                </form>
+                <!-- Summary Results -->
+                <div id="summaryResults" class="hidden mt-6 p-4 bg-slate-50 rounded-lg">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="font-semibold text-slate-900">Resumen Generado</h4>
+                        <div class="flex space-x-2">
+                            <button onclick="exportSummary('pdf')" class="text-emerald-600 hover:text-emerald-800 text-sm font-medium">
+                                <i class="fas fa-file-pdf mr-1"></i>PDF
+                            </button>
+                            <button onclick="exportSummary('word')" class="text-emerald-600 hover:text-emerald-800 text-sm font-medium">
+                                <i class="fas fa-file-word mr-1"></i>Word
+                            </button>
+                        </div>
+                    </div>
+                    <div id="summaryContent" class="text-slate-700 prose max-w-none"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Report Generation Modal -->
+        <div id="reportModal" class="bg-white rounded-2xl shadow-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto hidden">
+            <div class="p-6 border-b border-slate-200">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-xl font-semibold text-slate-900">Generador de Informes</h3>
+                    <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="p-6">
+                <form id="reportForm" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-2">Tema del Informe</label>
+                            <input type="text" id="reportTopic" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500 outline-none transition-colors" placeholder="Ej: Análisis literario, ensayo argumentativo...">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-2">Tipo de Informe</label>
+                            <select id="reportType" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500 outline-none">
+                                <option value="investigacion">Informe de Investigación</option>
+                                <option value="analisis">Análisis Textual</option>
+                                <option value="evaluacion">Evaluación Académica</option>
+                                <option value="propuesta">Propuesta Educativa</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-2">Descripción y Objetivos</label>
+                        <textarea id="reportDescription" rows="4" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500 outline-none transition-colors resize-none" placeholder="Describe los objetivos y alcance del informe..."></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-2">Datos/Fuentes (Opcional)</label>
+                        <textarea id="reportData" rows="3" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500 outline-none transition-colors resize-none" placeholder="Incluye datos, fuentes o información relevante..."></textarea>
+                    </div>
+                    <div class="flex space-x-3">
+                        <button type="button" onclick="generateReport()" class="flex-1 bg-purple-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-purple-700 transition-colors">
+                            <i class="fas fa-chart-line mr-2"></i>Generar Informe
+                        </button>
+                        <button type="button" onclick="closeModal()" class="px-6 py-3 border border-slate-300 text-slate-700 rounded-lg font-medium hover:bg-slate-50 transition-colors">
+                            Cancelar
+                        </button>
+                    </div>
+                </form>
+                <!-- Report Results -->
+                <div id="reportResults" class="hidden mt-6 p-4 bg-slate-50 rounded-lg">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="font-semibold text-slate-900">Informe Generado</h4>
+                        <div class="flex space-x-2">
+                            <button onclick="exportReport('pdf')" class="text-purple-600 hover:text-purple-800 text-sm font-medium">
+                                <i class="fas fa-file-pdf mr-1"></i>PDF
+                            </button>
+                            <button onclick="exportReport('word')" class="text-purple-600 hover:text-purple-800 text-sm font-medium">
+                                <i class="fas fa-file-word mr-1"></i>Word
+                            </button>
+                        </div>
+                    </div>
+                    <div id="reportContent" class="text-slate-700 prose max-w-none"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feedback Modal -->
+        <div id="feedbackModal" class="bg-white rounded-2xl shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto hidden">
+            <div class="p-6 border-b border-slate-200">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-xl font-semibold text-slate-900">Sistema de Retroalimentación</h3>
+                    <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="p-6">
+                <form id="feedbackForm" class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-2">Pregunta</label>
+                        <textarea id="feedbackQuestion" rows="3" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition-colors resize-none" placeholder="Ingresa la pregunta que fue respondida..."></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-2">Respuesta del Estudiante</label>
+                        <textarea id="feedbackResponse" rows="5" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition-colors resize-none" placeholder="Ingresa la respuesta que necesita ser evaluada..."></textarea>
+                    </div>
+                    <div class="flex space-x-3">
+                        <button type="button" onclick="generateFeedback()" class="flex-1 bg-amber-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-amber-700 transition-colors">
+                            <i class="fas fa-comments mr-2"></i>Generar Retroalimentación
+                        </button>
+                        <button type="button" onclick="closeModal()" class="px-6 py-3 border border-slate-300 text-slate-700 rounded-lg font-medium hover:bg-slate-50 transition-colors">
+                            Cancelar
+                        </button>
+                    </div>
+                </form>
+                <!-- Feedback Results -->
+                <div id="feedbackResults" class="hidden mt-6 p-4 bg-slate-50 rounded-lg">
+                    <h4 class="font-semibold text-slate-900 mb-4">Retroalimentación Generada</h4>
+                    <div id="feedbackContent" class="text-slate-700"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recommendations Modal -->
+        <div id="recommendationsModal" class="bg-white rounded-2xl shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto hidden">
+            <div class="p-6 border-b border-slate-200">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-xl font-semibold text-slate-900">Recomendaciones Personalizadas</h3>
+                    <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="p-6">
+                <form id="recommendationsForm" class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-2">Nivel del Estudiante</label>
+                        <select id="studentLevel" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-rose-500 outline-none">
+                            <option value="basico">Básico</option>
+                            <option value="intermedio">Intermedio</option>
+                            <option value="avanzado">Avanzado</option>
+                            <option value="superior">Superior</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-2">Dificultades Específicas</label>
+                        <textarea id="studentDifficulties" rows="4" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-rose-500 outline-none transition-colors resize-none" placeholder="Describe las dificultades específicas del estudiante (comprensión lectora, redacción, gramática, etc.)..."></textarea>
+                    </div>
+                    <div class="flex space-x-3">
+                        <button type="button" onclick="generateRecommendations()" class="flex-1 bg-rose-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-rose-700 transition-colors">
+                            <i class="fas fa-lightbulb mr-2"></i>Generar Recomendaciones
+                        </button>
+                        <button type="button" onclick="closeModal()" class="px-6 py-3 border border-slate-300 text-slate-700 rounded-lg font-medium hover:bg-slate-50 transition-colors">
+                            Cancelar
+                        </button>
+                    </div>
+                </form>
+                <!-- Recommendations Results -->
+                <div id="recommendationsResults" class="hidden mt-6 p-4 bg-slate-50 rounded-lg">
+                    <h4 class="font-semibold text-slate-900 mb-4">Recomendaciones Generadas</h4>
+                    <div id="recommendationsContent" class="text-slate-700"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Evaluation Modal -->
+        <div id="quizEvaluationModal" class="bg-white rounded-2xl shadow-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto hidden">
+            <div class="p-6 border-b border-slate-200">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-xl font-semibold text-slate-900">Evaluación de Quiz</h3>
+                    <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="p-6">
+                <!-- Sample Quiz Questions -->
+                <div id="quizEvaluationContent">
+                    <div class="mb-6 p-4 bg-blue-50 rounded-lg">
+                        <h4 class="font-semibold text-blue-900 mb-2">Instrucciones</h4>
+                        <p class="text-blue-800 text-sm">Responde las siguientes preguntas y recibe una evaluación automática con puntaje y comentarios detallados.</p>
+                    </div>
+                    
+                    <form id="quizEvaluationForm" class="space-y-8">
+                        <!-- Question 1 -->
+                        <div class="border border-slate-200 rounded-lg p-6" data-mock="true">
+                            <h5 class="font-semibold text-slate-900 mb-3">1. ¿Cuál es la idea principal del siguiente párrafo?</h5>
+                            <div class="mb-4 p-4 bg-slate-50 rounded-lg text-sm text-slate-700 italic">
+                                "La comunicación efectiva no solo implica transmitir información, sino también asegurarse de que el mensaje sea comprendido correctamente por el receptor. Esto requiere considerar el contexto, el público objetivo y los medios más apropiados para cada situación."
+                            </div>
+                            <div class="space-y-2">
+                                <label class="flex items-center">
+                                    <input type="radio" name="q1" value="a" class="text-indigo-600 focus:ring-indigo-500">
+                                    <span class="ml-2 text-slate-700">La información debe ser transmitida rápidamente</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="radio" name="q1" value="b" class="text-indigo-600 focus:ring-indigo-500">
+                                    <span class="ml-2 text-slate-700">La comunicación efectiva requiere comprensión y adaptación al contexto</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="radio" name="q1" value="c" class="text-indigo-600 focus:ring-indigo-500">
+                                    <span class="ml-2 text-slate-700">El receptor debe adaptarse al emisor</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Question 2 - Open Response -->
+                        <div class="border border-slate-200 rounded-lg p-6" data-mock="true">
+                            <h5 class="font-semibold text-slate-900 mb-3">2. Escribe un párrafo explicando la importancia de la retroalimentación en el proceso comunicativo.</h5>
+                            <textarea name="q2" rows="4" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-colors resize-none" placeholder="Escribe tu respuesta aquí..."></textarea>
+                        </div>
+
+                        <!-- Question 3 -->
+                        <div class="border border-slate-200 rounded-lg p-6" data-mock="true">
+                            <h5 class="font-semibold text-slate-900 mb-3">3. Verdadero o Falso: La comunicación no verbal representa más del 50% del mensaje total.</h5>
+                            <div class="space-y-2">
+                                <label class="flex items-center">
+                                    <input type="radio" name="q3" value="true" class="text-indigo-600 focus:ring-indigo-500">
+                                    <span class="ml-2 text-slate-700">Verdadero</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="radio" name="q3" value="false" class="text-indigo-600 focus:ring-indigo-500">
+                                    <span class="ml-2 text-slate-700">Falso</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="flex space-x-3">
+                            <button type="button" onclick="evaluateQuiz()" class="flex-1 bg-indigo-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-indigo-700 transition-colors">
+                                <i class="fas fa-clipboard-check mr-2"></i>Evaluar Quiz
+                            </button>
+                            <button type="button" onclick="closeModal()" class="px-6 py-3 border border-slate-300 text-slate-700 rounded-lg font-medium hover:bg-slate-50 transition-colors">
+                                Cancelar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Quiz Evaluation Results -->
+                <div id="quizEvaluationResults" class="hidden mt-6 p-4 bg-slate-50 rounded-lg">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="font-semibold text-slate-900">Resultados de Evaluación</h4>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-sm text-slate-600">Puntaje:</span>
+                            <span id="quizScore" class="text-xl font-bold text-indigo-600">0/100</span>
+                        </div>
+                    </div>
+                    <div id="quizEvaluationContent" class="space-y-4">
+                        <!-- Results will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-lg p-6 flex items-center space-x-3">
+            <div class="animate-spin rounded-full h-6 w-6 border-b-2 border-blue-600"></div>
+            <span class="text-slate-700">Generando contenido...</span>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="fixed top-4 right-4 z-50 space-y-2"></div>
+
+    <script>
+        // Environment configuration
+        const API_BASE_URL = 'http://localhost:3000';
+        const GEMINI_API_KEY = 'AIzaSyDcnHrEgO6HqSIHfH0Lv82LO1rIoqGkZFI';
+
+        // Modal Management
+        function showQuizModal() {
+            document.getElementById('modalOverlay').classList.remove('hidden');
+            document.getElementById('quizModal').classList.remove('hidden');
+            document.getElementById('quizResults').classList.add('hidden');
+        }
+
+        function showSummaryModal() {
+            document.getElementById('modalOverlay').classList.remove('hidden');
+            document.getElementById('summaryModal').classList.remove('hidden');
+            document.getElementById('summaryResults').classList.add('hidden');
+            
+            // Character counter
+            const textArea = document.getElementById('summaryText');
+            const charCount = document.getElementById('charCount');
+            textArea.addEventListener('input', function() {
+                charCount.textContent = this.value.length + ' caracteres';
+            });
+        }
+
+        function showReportModal() {
+            document.getElementById('modalOverlay').classList.remove('hidden');
+            document.getElementById('reportModal').classList.remove('hidden');
+            document.getElementById('reportResults').classList.add('hidden');
+        }
+
+        function showFeedbackModal() {
+            document.getElementById('modalOverlay').classList.remove('hidden');
+            document.getElementById('feedbackModal').classList.remove('hidden');
+            document.getElementById('feedbackResults').classList.add('hidden');
+        }
+
+        function showRecommendationsModal() {
+            document.getElementById('modalOverlay').classList.remove('hidden');
+            document.getElementById('recommendationsModal').classList.remove('hidden');
+            document.getElementById('recommendationsResults').classList.add('hidden');
+        }
+
+        function showQuizEvaluationModal() {
+            document.getElementById('modalOverlay').classList.remove('hidden');
+            document.getElementById('quizEvaluationModal').classList.remove('hidden');
+            document.getElementById('quizEvaluationResults').classList.add('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.add('hidden');
+            // Hide all modals
+            ['quizModal', 'summaryModal', 'reportModal', 'feedbackModal', 'recommendationsModal', 'quizEvaluationModal'].forEach(modalId => {
+                document.getElementById(modalId).classList.add('hidden');
+            });
+        }
+
+        // Question count slider
+        document.addEventListener('DOMContentLoaded', function() {
+            const slider = document.getElementById('questionCount');
+            const display = document.getElementById('questionCountDisplay');
+            
+            if (slider && display) {
+                slider.addEventListener('input', function() {
+                    display.textContent = this.value;
+                });
+            }
+        });
+
+        // API Functions
+        async function makeAPICall(endpoint, data) {
+            showLoading();
+            try {
+                const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                if (!response.ok) {
+                    throw new Error('Error en la solicitud');
+                }
+                
+                const result = await response.json();
+                hideLoading();
+                return result;
+            } catch (error) {
+                hideLoading();
+                showToast('Error: ' + error.message, 'error');
+                throw error;
+            }
+        }
+
+        // Quiz Generation
+        async function generateQuiz() {
+            const topic = document.getElementById('quizTopic').value;
+            const count = document.getElementById('questionCount').value;
+            
+            if (!topic.trim()) {
+                showToast('Por favor ingresa un tema para el quiz', 'warning');
+                return;
+            }
+
+            try {
+                // TODO: Replace with actual API call
+                // const result = await makeAPICall('/quiz', { tema: topic, cantidad: count });
+                
+                // Mock response for demonstration
+                const mockQuiz = `
+                <div class="space-y-6">
+                    <div class="border-l-4 border-blue-500 pl-4">
+                        <h5 class="font-semibold text-slate-900 mb-2">Pregunta 1 (Opción múltiple)</h5>
+                        <p class="text-slate-700 mb-3">¿Cuál es el elemento más importante en la comunicación efectiva?</p>
+                        <div class="space-y-1 text-sm text-slate-600">
+                            <div>a) La velocidad del mensaje</div>
+                            <div>b) La claridad y comprensión</div>
+                            <div>c) El medio utilizado</div>
+                            <div>d) La cantidad de información</div>
+                        </div>
+                        <p class="text-xs text-emerald-600 mt-2">Respuesta correcta: b)</p>
+                    </div>
+                    
+                    <div class="border-l-4 border-blue-500 pl-4">
+                        <h5 class="font-semibold text-slate-900 mb-2">Pregunta 2 (Verdadero/Falso)</h5>
+                        <p class="text-slate-700 mb-3">La comunicación no verbal constituye más del 50% del mensaje total.</p>
+                        <p class="text-xs text-emerald-600">Respuesta correcta: Verdadero</p>
+                    </div>
+                    
+                    <div class="border-l-4 border-blue-500 pl-4">
+                        <h5 class="font-semibold text-slate-900 mb-2">Pregunta 3 (Respuesta corta)</h5>
+                        <p class="text-slate-700 mb-3">Explica en 2-3 líneas qué es la retroalimentación en la comunicación.</p>
+                        <p class="text-xs text-slate-500">Respuesta abierta - Evaluar comprensión del concepto</p>
+                    </div>
+                    
+                    <div class="border-l-4 border-blue-500 pl-4">
+                        <h5 class="font-semibold text-slate-900 mb-2">Pregunta 4 (Opción múltiple)</h5>
+                        <p class="text-slate-700 mb-3">¿Cuál de los siguientes NO es un elemento del proceso comunicativo?</p>
+                        <div class="space-y-1 text-sm text-slate-600">
+                            <div>a) Emisor</div>
+                            <div>b) Receptor</div>
+                            <div>c) Competencia</div>
+                            <div>d) Canal</div>
+                        </div>
+                        <p class="text-xs text-emerald-600 mt-2">Respuesta correcta: c)</p>
+                    </div>
+                    
+                    <div class="border-l-4 border-blue-500 pl-4">
+                        <h5 class="font-semibold text-slate-900 mb-2">Pregunta 5 (Respuesta corta)</h5>
+                        <p class="text-slate-700 mb-3">Menciona tres barreras comunes en la comunicación y cómo superarlas.</p>
+                        <p class="text-xs text-slate-500">Respuesta abierta - Evaluar conocimiento aplicado</p>
+                    </div>
+                </div>
+                `;
+                
+                document.getElementById('quizContent').innerHTML = mockQuiz;
+                document.getElementById('quizResults').classList.remove('hidden');
+                showToast('Quiz generado exitosamente', 'success');
+            } catch (error) {
+                showToast('Error al generar el quiz', 'error');
+            }
+        }
+
+        // Summary Generation
+        async function generateSummary() {
+            const text = document.getElementById('summaryText').value;
+            const type = document.getElementById('summaryType').value;
+            
+            if (!text.trim() || text.length < 100) {
+                showToast('Por favor ingresa al menos 100 caracteres de texto', 'warning');
+                return;
+            }
+
+            try {
+                // TODO: Replace with actual API call
+                // const result = await makeAPICall('/summary', { texto: text, tipo: type });
+                
+                // Mock response for demonstration
+                const mockSummary = `
+                <div class="space-y-4">
+                    <div class="border-l-4 border-emerald-500 pl-4">
+                        <h5 class="font-semibold text-slate-900 mb-2">Resumen ${type.charAt(0).toUpperCase() + type.slice(1)}</h5>
+                        <p class="text-slate-700 leading-relaxed">
+                            Este es un resumen generado por IA del texto proporcionado. El contenido ha sido analizado y condensado 
+                            manteniendo las ideas principales y la estructura lógica del texto original. Se han identificado los 
+                            puntos clave y se ha organizado la información de manera coherente y accesible.
+                        </p>
+                    </div>
+                    
+                    <div class="bg-slate-100 p-4 rounded-lg">
+                        <h6 class="font-medium text-slate-900 mb-2">Puntos Clave:</h6>
+                        <ul class="list-disc list-inside space-y-1 text-slate-700 text-sm">
+                            <li>Idea principal identificada y desarrollada</li>
+                            <li>Argumentos secundarios organizados</li>
+                            <li>Conclusiones resumidas efectivamente</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="text-xs text-slate-500">
+                        <p><strong>Texto original:</strong> ${text.length} caracteres</p>
+                        <p><strong>Resumen:</strong> ~250 caracteres (reducción del ${Math.round((1 - 250/text.length) * 100)}%)</p>
+                    </div>
+                </div>
+                `;
+                
+                document.getElementById('summaryContent').innerHTML = mockSummary;
+                document.getElementById('summaryResults').classList.remove('hidden');
+                showToast('Resumen generado exitosamente', 'success');
+            } catch (error) {
+                showToast('Error al generar el resumen', 'error');
+            }
+        }
+
+        // Report Generation  
+        async function generateReport() {
+            const topic = document.getElementById('reportTopic').value;
+            const type = document.getElementById('reportType').value;
+            const description = document.getElementById('reportDescription').value;
+            const data = document.getElementById('reportData').value;
+            
+            if (!topic.trim() || !description.trim()) {
+                showToast('Por favor completa todos los campos requeridos', 'warning');
+                return;
+            }
+
+            try {
+                // TODO: Replace with actual API call
+                // const result = await makeAPICall('/report', { tema: topic, tipo: type, descripcion: description, datos: data });
+                
+                // Mock response for demonstration
+                const mockReport = `
+                <div class="space-y-6">
+                    <div class="text-center border-b border-slate-200 pb-4">
+                        <h4 class="text-xl font-bold text-slate-900 mb-2">${type.charAt(0).toUpperCase() + type.slice(1)} sobre ${topic}</h4>
+                        <p class="text-slate-600 text-sm">Generado el ${new Date().toLocaleDateString('es-ES')}</p>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <h5 class="font-semibold text-slate-900 mb-2">1. Introducción</h5>
+                            <p class="text-slate-700 leading-relaxed">
+                                Este informe presenta un análisis detallado sobre ${topic}. Los objetivos planteados incluyen 
+                                ${description.toLowerCase()}. La metodología empleada se basa en enfoques pedagógicos modernos 
+                                y mejores prácticas en el área de comunicación.
+                            </p>
+                        </div>
+                        
+                        <div>
+                            <h5 class="font-semibold text-slate-900 mb-2">2. Desarrollo</h5>
+                            <p class="text-slate-700 leading-relaxed">
+                                El análisis revela aspectos fundamentales que requieren atención especial. Los datos recopilados 
+                                muestran tendencias significativas que impactan directamente en los resultados esperados. 
+                                Se han identificado oportunidades de mejora y áreas de fortaleza.
+                            </p>
+                        </div>
+                        
+                        <div>
+                            <h5 class="font-semibold text-slate-900 mb-2">3. Conclusiones</h5>
+                            <p class="text-slate-700 leading-relaxed">
+                                Las conclusiones del presente informe destacan la importancia de implementar estrategias 
+                                integrales que aborden los desafíos identificados. Se recomienda un enfoque gradual 
+                                con métricas claras de seguimiento.
+                            </p>
+                        </div>
+                        
+                        <div>
+                            <h5 class="font-semibold text-slate-900 mb-2">4. Recomendaciones</h5>
+                            <ul class="list-disc list-inside space-y-1 text-slate-700">
+                                <li>Implementar estrategias de comunicación más efectivas</li>
+                                <li>Desarrollar herramientas de evaluación continua</li>
+                                <li>Establecer indicadores de progreso medibles</li>
+                                <li>Fomentar la participación activa de todos los involucrados</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-slate-100 p-4 rounded-lg text-xs text-slate-600">
+                        <p><strong>Nota:</strong> Este informe ha sido generado mediante IA especializada en comunicación educativa.</p>
+                    </div>
+                </div>
+                `;
+                
+                document.getElementById('reportContent').innerHTML = mockReport;
+                document.getElementById('reportResults').classList.remove('hidden');
+                showToast('Informe generado exitosamente', 'success');
+            } catch (error) {
+                showToast('Error al generar el informe', 'error');
+            }
+        }
+
+        // Feedback Generation
+        async function generateFeedback() {
+            const question = document.getElementById('feedbackQuestion').value;
+            const response = document.getElementById('feedbackResponse').value;
+            
+            if (!question.trim() || !response.trim()) {
+                showToast('Por favor completa todos los campos', 'warning');
+                return;
+            }
+
+            try {
+                // TODO: Replace with actual API call to existing endpoint
+                // const result = await makeAPICall('/feedback', { pregunta: question, respuesta: response });
+                
+                // Mock response for demonstration
+                const mockFeedback = `
+                <div class="space-y-4">
+                    <div class="border-l-4 border-amber-500 pl-4">
+                        <h5 class="font-semibold text-slate-900 mb-2">Evaluación General</h5>
+                        <p class="text-slate-700">
+                            La respuesta demuestra una comprensión básica del tema. Se identifican elementos positivos 
+                            en la estructura y el desarrollo de las ideas principales.
+                        </p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-emerald-50 p-4 rounded-lg">
+                            <h6 class="font-medium text-emerald-800 mb-2">✓ Fortalezas</h6>
+                            <ul class="text-sm text-emerald-700 space-y-1">
+                                <li>Estructura clara de la respuesta</li>
+                                <li>Uso adecuado de vocabulario</li>
+                                <li>Ideas organizadas lógicamente</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-rose-50 p-4 rounded-lg">
+                            <h6 class="font-medium text-rose-800 mb-2">⚠ Áreas de Mejora</h6>
+                            <ul class="text-sm text-rose-700 space-y-1">
+                                <li>Desarrollar más los argumentos</li>
+                                <li>Incluir ejemplos específicos</li>
+                                <li>Revisar la coherencia entre párrafos</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-blue-50 p-4 rounded-lg">
+                        <h6 class="font-medium text-blue-800 mb-2">📚 Sugerencias para Mejorar</h6>
+                        <p class="text-sm text-blue-700">
+                            Para fortalecer futuras respuestas, se recomienda: 1) Ampliar la explicación con ejemplos concretos, 
+                            2) Utilizar conectores que mejoren la fluidez del texto, y 3) Incluir una conclusión que sintetice 
+                            los puntos principales abordados.
+                        </p>
+                    </div>
+                    
+                    <div class="flex items-center justify-between pt-4 border-t border-slate-200">
+                        <span class="text-sm text-slate-600">Puntuación estimada:</span>
+                        <span class="text-xl font-bold text-amber-600">75/100</span>
+                    </div>
+                </div>
+                `;
+                
+                document.getElementById('feedbackContent').innerHTML = mockFeedback;
+                document.getElementById('feedbackResults').classList.remove('hidden');
+                showToast('Retroalimentación generada exitosamente', 'success');
+            } catch (error) {
+                showToast('Error al generar retroalimentación', 'error');
+            }
+        }
+
+        // Recommendations Generation
+        async function generateRecommendations() {
+            const level = document.getElementById('studentLevel').value;
+            const difficulties = document.getElementById('studentDifficulties').value;
+            
+            if (!difficulties.trim()) {
+                showToast('Por favor describe las dificultades específicas', 'warning');
+                return;
+            }
+
+            try {
+                // TODO: Replace with actual API call to existing endpoint
+                // const result = await makeAPICall('/recommendations', { nivel: level, dificultades: difficulties });
+                
+                // Mock response for demonstration
+                const mockRecommendations = `
+                <div class="space-y-6">
+                    <div class="bg-blue-50 p-4 rounded-lg">
+                        <p class="text-blue-800 text-sm">
+                            <strong>Perfil:</strong> Estudiante de nivel ${level} con enfoque en las dificultades identificadas.
+                        </p>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="border border-slate-200 rounded-lg p-4">
+                            <div class="flex items-start space-x-3">
+                                <div class="bg-rose-100 rounded-lg p-2 mt-1">
+                                    <i class="fas fa-book text-rose-600"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h6 class="font-semibold text-slate-900 mb-2">1. Lectura Comprensiva Interactiva</h6>
+                                    <p class="text-slate-700 text-sm mb-2">
+                                        Textos graduados con ejercicios de comprensión que incluyen preguntas de análisis 
+                                        y síntesis. Ideal para desarrollar habilidades de comprensión lectora.
+                                    </p>
+                                    <div class="flex items-center text-xs text-slate-500">
+                                        <i class="fas fa-clock mr-1"></i>
+                                        <span>30-45 min diarios</span>
+                                        <span class="mx-2">•</span>
+                                        <i class="fas fa-signal mr-1"></i>
+                                        <span>Nivel ${level}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="border border-slate-200 rounded-lg p-4">
+                            <div class="flex items-start space-x-3">
+                                <div class="bg-emerald-100 rounded-lg p-2 mt-1">
+                                    <i class="fas fa-video text-emerald-600"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h6 class="font-semibold text-slate-900 mb-2">2. Videos Educativos de Gramática</h6>
+                                    <p class="text-slate-700 text-sm mb-2">
+                                        Serie de videos cortos que explican conceptos gramaticales con ejemplos prácticos 
+                                        y ejercicios interactivos para reforzar el aprendizaje.
+                                    </p>
+                                    <div class="flex items-center text-xs text-slate-500">
+                                        <i class="fas fa-play mr-1"></i>
+                                        <span>15-20 min por video</span>
+                                        <span class="mx-2">•</span>
+                                        <i class="fas fa-list mr-1"></i>
+                                        <span>12 episodios</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="border border-slate-200 rounded-lg p-4">
+                            <div class="flex items-start space-x-3">
+                                <div class="bg-purple-100 rounded-lg p-2 mt-1">
+                                    <i class="fas fa-pencil-alt text-purple-600"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h6 class="font-semibold text-slate-900 mb-2">3. Ejercicios de Redacción Guiada</h6>
+                                    <p class="text-slate-700 text-sm mb-2">
+                                        Actividades estructuradas para practicar diferentes tipos de texto con plantillas 
+                                        y retroalimentación automática para mejorar la expresión escrita.
+                                    </p>
+                                    <div class="flex items-center text-xs text-slate-500">
+                                        <i class="fas fa-edit mr-1"></i>
+                                        <span>3-4 ejercicios/semana</span>
+                                        <span class="mx-2">•</span>
+                                        <i class="fas fa-chart-line mr-1"></i>
+                                        <span>Progreso medible</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-amber-50 p-4 rounded-lg">
+                        <h6 class="font-medium text-amber-800 mb-2">💡 Consejos Adicionales</h6>
+                        <ul class="text-sm text-amber-700 space-y-1">
+                            <li>• Establece una rutina diaria de 30-45 minutos de práctica</li>
+                            <li>• Lleva un diario de progreso para monitorear mejoras</li>
+                            <li>• Practica la lectura en voz alta para mejorar la fluidez</li>
+                        </ul>
+                    </div>
+                </div>
+                `;
+                
+                document.getElementById('recommendationsContent').innerHTML = mockRecommendations;
+                document.getElementById('recommendationsResults').classList.remove('hidden');
+                showToast('Recomendaciones generadas exitosamente', 'success');
+            } catch (error) {
+                showToast('Error al generar recomendaciones', 'error');
+            }
+        }
+
+        // Quiz Evaluation
+        async function evaluateQuiz() {
+            const formData = new FormData(document.getElementById('quizEvaluationForm'));
+            const answers = {};
+            
+            // Collect answers
+            for (let [key, value] of formData.entries()) {
+                answers[key] = value;
+            }
+            
+            // Validate that all questions are answered
+            if (Object.keys(answers).length < 3) {
+                showToast('Por favor responde todas las preguntas', 'warning');
+                return;
+            }
+
+            try {
+                // TODO: Implement actual quiz evaluation with AI
+                // const result = await makeAPICall('/evaluate-quiz', { respuestas: answers });
+                
+                // Mock evaluation for demonstration
+                const mockEvaluation = {
+                    score: 85,
+                    details: {
+                        q1: { correct: true, score: 30, feedback: "Excelente comprensión de la idea principal." },
+                        q2: { correct: true, score: 25, feedback: "Buena explicación, aunque podría ser más detallada." },
+                        q3: { correct: true, score: 30, feedback: "Correcto. La comunicación no verbal es fundamental." }
+                    },
+                    generalFeedback: "Muy buen desempeño general. Demuestra sólida comprensión de los conceptos de comunicación."
+                };
+                
+                // Display results
+                document.getElementById('quizScore').textContent = `${mockEvaluation.score}/100`;
+                
+                const resultsHTML = `
+                <div class="space-y-4">
+                    <div class="grid gap-4">
+                        ${Object.entries(mockEvaluation.details).map(([q, details], index) => `
+                            <div class="border rounded-lg p-4 ${details.correct ? 'border-emerald-200 bg-emerald-50' : 'border-rose-200 bg-rose-50'}">
+                                <div class="flex items-center justify-between mb-2">
+                                    <h6 class="font-medium text-slate-900">Pregunta ${index + 1}</h6>
+                                    <div class="flex items-center space-x-2">
+                                        <span class="text-sm ${details.correct ? 'text-emerald-600' : 'text-rose-600'}">
+                                            ${details.score}/30 puntos
+                                        </span>
+                                        <i class="fas ${details.correct ? 'fa-check-circle text-emerald-600' : 'fa-times-circle text-rose-600'}"></i>
+                                    </div>
+                                </div>
+                                <p class="text-sm text-slate-700">${details.feedback}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                    
+                    <div class="bg-blue-50 p-4 rounded-lg">
+                        <h6 class="font-medium text-blue-800 mb-2">Retroalimentación General</h6>
+                        <p class="text-sm text-blue-700">${mockEvaluation.generalFeedback}</p>
+                    </div>
+                    
+                    <div class="flex justify-center">
+                        <button onclick="retakeQuiz()" class="bg-indigo-600 text-white px-6 py-2 rounded-lg font-medium hover:bg-indigo-700 transition-colors">
+                            <i class="fas fa-redo mr-2"></i>Reintentar Quiz
+                        </button>
+                    </div>
+                </div>
+                `;
+                
+                document.getElementById('quizEvaluationContent').innerHTML = resultsHTML;
+                document.getElementById('quizEvaluationResults').classList.remove('hidden');
+                showToast(`Quiz evaluado - Puntuación: ${mockEvaluation.score}/100`, 'success');
+            } catch (error) {
+                showToast('Error al evaluar el quiz', 'error');
+            }
+        }
+
+        function retakeQuiz() {
+            document.getElementById('quizEvaluationForm').reset();
+            document.getElementById('quizEvaluationResults').classList.add('hidden');
+            showToast('Quiz reiniciado', 'info');
+        }
+
+        // Export Functions
+        function exportQuiz() {
+            // TODO: Implement actual export functionality
+            showToast('Funcionalidad de exportación será implementada próximamente', 'info');
+        }
+
+        function exportSummary(format) {
+            // TODO: Implement actual export functionality
+            showToast(`Exportando resumen en formato ${format.toUpperCase()}...`, 'info');
+        }
+
+        function exportReport(format) {
+            // TODO: Implement actual export functionality  
+            showToast(`Exportando informe en formato ${format.toUpperCase()}...`, 'info');
+        }
+
+        // Utility Functions
+        function showLoading() {
+            document.getElementById('loadingSpinner').classList.remove('hidden');
+        }
+
+        function hideLoading() {
+            document.getElementById('loadingSpinner').classList.add('hidden');
+        }
+
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-emerald-500',
+                error: 'bg-rose-500', 
+                warning: 'bg-amber-500',
+                info: 'bg-blue-500'
+            };
+            
+            toast.className = `${colors[type]} text-white px-4 py-3 rounded-lg shadow-lg flex items-center space-x-2 animate-slide-up`;
+            toast.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check' : type === 'error' ? 'exclamation-triangle' : type === 'warning' ? 'exclamation' : 'info'}-circle"></i>
+                <span class="text-sm font-medium">${message}</span>
+            `;
+            
+            document.getElementById('toastContainer').appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 5000);
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('modalOverlay').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .prose {
+            line-height: 1.6;
+        }
+        
+        .prose p {
+            margin-bottom: 1em;
+        }
+        
+        .prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+            margin-top: 1.5em;
+            margin-bottom: 0.5em;
+            font-weight: 600;
+        }
+        
+        .prose ul, .prose ol {
+            margin-bottom: 1em;
+            padding-left: 1.5em;
+        }
+        
+        .prose li {
+            margin-bottom: 0.25em;
+        }
+    </style>
+</body>
+</html>
